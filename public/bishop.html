@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Bishop’s letter · Salem</title>
+    <link rel="icon" href="/salem.png" />
+    <link rel="stylesheet" href="/card.css" />
+    <link rel="stylesheet" href="/bishop.css" />
+    <script type="module" src="/bishop.js"></script>
+    <link rel="stylesheet" href="/stationery.css" />
+  </head>
+  <body class="editor">
+    <header class="bar">
+      <div class="brand">
+        <img src="/salem.png" alt="Salem" /><span>Salem International<br />Christian Centre</span>
+      </div>
+      <nav>
+        <a href="/" target="_blank" rel="noopener">View card</a
+        ><button id="lock" hidden>Lock editor</button>
+      </nav>
+    </header>
+    <main>
+      <section id="gate">
+        <h1>Bishop’s letter</h1>
+        <p id="prompt" role="status">Opening your editor…</p>
+        <form id="login" hidden>
+          <label for="password">Editor password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="primary" type="submit">Open editor</button>
+        </form>
+        <button id="retry" hidden>Try again</button>
+      </section>
+      <section id="desk" hidden>
+        <div class="heading">
+          <h1>Christmas letter</h1>
+          <span id="state" role="status"></span>
+        </div>
+        <div class="switch">
+          <button id="write" aria-pressed="true">Write</button
+          ><button id="read" aria-pressed="false">Preview</button>
+        </div>
+        <div class="columns">
+          <form id="edit">
+            <div class="sectionTitle">Your message</div>
+            <label for="greeting">Greeting</label>
+            <input name="greeting" id="greeting" required />
+            <label for="body">Letter <span id="count"></span></label>
+            <textarea name="body" id="body" rows="10" required></textarea>
+            <label for="verse">Bible verse <small>Optional</small></label>
+            <textarea
+              name="verse"
+              id="verse"
+              rows="2"
+              placeholder="Enter scripture without quotation marks"
+            ></textarea>
+            <label for="reference">Scripture reference</label>
+            <input name="reference" id="reference" placeholder="John 1:14" />
+            <label for="closing">Closing</label><input name="closing" id="closing" />
+            <label for="name">Signature</label><input name="name" id="name" required />
+            <button id="reset" type="button">Restore published letter</button>
+          </form>
+          <aside>
+            <div class="sectionTitle">Letter preview</div>
+            <div class="sheet">
+              <article id="sample" class="letter"></article>
+              <figure class="outreach">
+                <img src="/Salem-Outreach.webp" alt="Salem outreach" />
+              </figure>
+              <div class="imprint">Salem International Christian Centre</div>
+            </div>
+          </aside>
+        </div>
+        <div class="bottom">
+          <p id="feedback" role="status">Only published changes appear on the card.</p>
+          <div>
+            <button id="draft">Save draft</button
+            ><button id="publish" class="primary">Publish letter</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="confirm">
+      <h2></h2>
+      <p></p>
+      <div><button id="cancel">Cancel</button><button id="yes" class="primary"></button></div>
+    </dialog>
+  </body>
+</html>

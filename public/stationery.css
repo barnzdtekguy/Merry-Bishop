@@ -1,0 +1,201 @@
+/* The complete stationery design is scoped to the printed letter and live preview. */
+.reader .paper,
+.editor .sheet {
+  --leaf: #183a2d;
+  --claret: #792839;
+  --foil: #b59456;
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  background: #fffcf3;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 3px #432b1829,
+    0 12px 33px -7px #4b281c30,
+    0 40px 62px -35px #4b361b47;
+}
+.paper:before,
+.sheet:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/paper.webp) 49% 46% / 320% auto;
+  opacity: 0.24;
+  filter: grayscale(0.5);
+}
+.paper:after,
+.editor .sheet:after {
+  content: '';
+  position: absolute;
+  inset: clamp(7px, 1.62cqi, 13px);
+  border: 1px solid #c6a569b3;
+  pointer-events: none;
+}
+.letter {
+  outline: 0;
+}
+.paper .letter,
+.sheet .letter {
+  padding: 0 clamp(24px, 9cqi, 72px);
+  color: #2c2b24;
+  font:
+    400 clamp(1rem, 2.65cqi, 1.17rem)/1.77 Book,
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.letter .letterhead {
+  background: #0c261a url(/evergreen.webp) center / 100% 100% no-repeat;
+  text-align: center;
+  margin: 0 calc(-1 * clamp(24px, 9cqi, 72px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.25cqi;
+  min-height: 34cqi;
+  padding: 3.4cqi 10% 3.7cqi;
+  border-bottom: 3px double #c8ab69;
+  color: #f5db9d;
+}
+.letterhead img {
+  display: block;
+  width: 13.6cqi;
+  aspect-ratio: 1.34;
+  object-fit: cover;
+  object-position: 50% 56%;
+}
+.letterhead span {
+  font:
+    400 10.6cqi/1 Script,
+    cursive;
+  letter-spacing: -0.024em;
+  color: #fff3d3;
+  white-space: nowrap;
+  margin: 0 0 0.35cqi;
+}
+.letterhead time {
+  font:
+    400 clamp(0.72rem, 1.9cqi, 1rem)/1.35 Sans,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.235em;
+  text-transform: uppercase;
+}
+.letter.letter h2 {
+  font:
+    600 clamp(1.76rem, 5.75cqi, 2.7rem)/1.15 Display,
+    Georgia,
+    serif;
+  color: var(--leaf);
+  letter-spacing: -0.02em;
+  margin: 6.45cqi 0 3.55cqi;
+}
+.letter.letter p {
+  margin: 0 0 1em;
+}
+.letter.letter blockquote {
+  margin: 5.2cqi auto 5.3cqi;
+  text-align: center;
+  color: var(--leaf);
+  padding: 0;
+  border: 0;
+  max-width: 95%;
+  font:
+    italic clamp(1.01rem, 3cqi, 1.36rem)/1.52 Book,
+    serif;
+}
+.letter.letter blockquote:before {
+  content: '';
+  display: block;
+  margin: auto auto 3cqi;
+  height: 2.55cqi;
+  width: 15.1cqi;
+  background: url(/sprig.png) center / contain no-repeat;
+}
+.letter.letter cite {
+  font:
+    400 clamp(0.76rem, 1.92cqi, 0.95rem)/1.5 Sans,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--claret);
+  margin-top: 1.7cqi;
+}
+.letter.letter .closing {
+  font-style: italic;
+  margin: 0 0 0.48em;
+}
+.letter.letter strong {
+  display: block;
+  color: var(--claret);
+  font:
+    400 clamp(1.84rem, 6.63cqi, 3.15rem)/1.17 Script,
+    cursive;
+  letter-spacing: -0.02em;
+}
+.paper .outreach,
+.sheet .outreach {
+  width: 76%;
+  padding: 1.05cqi;
+  margin: 5.5cqi auto 0;
+  transform: none;
+  border: 1px solid #b99a5a;
+  background: transparent;
+  box-shadow: none;
+}
+.paper .outreach img,
+.sheet .outreach img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.paper .imprint,
+.sheet .imprint {
+  display: block;
+  text-align: center;
+  padding: 4.2cqi 5.5cqi 5.3cqi;
+  font:
+    600 clamp(0.8rem, 2.3cqi, 1.1rem)/1.25 Display,
+    Georgia,
+    serif;
+  letter-spacing: 0.065em;
+  color: var(--leaf);
+  font-variant: small-caps;
+}
+@container (max-width:445px) {
+  .paper .letter,
+  .sheet .letter {
+    padding-inline: 7.7cqi;
+  }
+  .letter .letterhead {
+    margin-inline: -7.7cqi;
+    padding-block: 4.7cqi 5.35cqi;
+    gap: 1.8cqi;
+  }
+  .letterhead img {
+    width: 17cqi;
+  }
+  .letterhead span {
+    font-size: 11.75cqi;
+  }
+  .letter.letter blockquote {
+    max-width: 100%;
+    margin: 7cqi auto;
+  }
+  .letter.letter strong {
+    font-size: 8.63cqi;
+  }
+  .paper .outreach,
+  .sheet .outreach {
+    width: 84.6%;
+  }
+  .paper .imprint,
+  .sheet .imprint {
+    padding-block: 5cqi 7cqi;
+  }
+}

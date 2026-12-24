@@ -1,0 +1,266 @@
+.editor {
+  background: #f6f4ef;
+  color: var(--ink);
+}
+.bar,
+.heading,
+.bottom,
+nav,
+.bottom > div,
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar,
+.bottom {
+  padding: 14px max(4vw, calc((100vw - 1180px) / 2));
+  background: #fffdf8;
+  border-bottom: 1px solid #e1dcd1;
+}
+.bar .brand {
+  font-size: 1.16rem;
+}
+.bar img {
+  width: 61px;
+}
+.bar a,
+#lock {
+  font-size: 0.93rem;
+}
+.bar a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#lock,
+#draft,
+.switch {
+  border: 1px solid #bcbfb1;
+  border-radius: 7px;
+}
+main {
+  width: min(92vw, 1180px);
+  margin: auto;
+}
+h1 {
+  font:
+    600 clamp(2rem, 4.4vw, 3.45rem)/1.13 Display,
+    serif;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+#gate {
+  margin: 10vh auto;
+  max-width: 470px;
+  background: #fffdf8;
+  padding: clamp(25px, 4vw, 48px);
+  border: 1px solid #dedbd1;
+  border-radius: 12px;
+}
+#gate .primary {
+  width: 100%;
+  margin-top: 22px;
+}
+#gate p,
+#feedback,
+#state {
+  color: #645b51;
+}
+#gate #retry,
+#reset {
+  text-decoration: underline;
+  color: var(--wine);
+  padding-inline: 0;
+}
+.heading {
+  padding: 34px 0 26px;
+}
+#state {
+  text-align: right;
+  font-size: 0.94rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: start;
+  gap: 4vw;
+  padding: 0 0 140px;
+}
+#edit,
+.sheet {
+  padding: clamp(20px, 2.75vw, 38px);
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #e1ded4;
+}
+.sectionTitle {
+  font:
+    600 1.7rem Display,
+    serif;
+  letter-spacing: -0.015em;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 6px;
+  color: #213c34;
+  font-weight: 600;
+}
+small,
+#count {
+  font-size: 0.86rem;
+  color: #6a615a;
+  font-weight: normal;
+}
+input,
+textarea {
+  width: 100%;
+  display: block;
+  font:
+    1.02rem/1.55 Sans,
+    Arial,
+    sans-serif;
+  padding: 11px 13px;
+  border: 1px solid #c1c1b9;
+  color: #2c302c;
+  background: #fdfdfc;
+  border-radius: 5px;
+  resize: vertical;
+}
+#reset {
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+.sheet {
+  background: #fffcf3;
+  border-radius: 2px;
+  box-shadow: 0 4px 16px #472e0b10;
+  margin-top: 16px;
+}
+.sheet .letter {
+  font-size: 1rem;
+}
+.sheet h2 {
+  font-size: 2rem;
+}
+.sheet strong {
+  font-size: 2.3rem;
+}
+.sheet blockquote {
+  font-size: 1.03rem;
+}
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #e1ded4;
+  box-shadow: 0 -3px 12px #412a1607;
+  padding-block: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+#feedback {
+  font-size: 0.93rem;
+  line-height: 1.35;
+  margin: 0;
+  max-width: 55%;
+}
+#feedback.alert {
+  color: #961e2d;
+}
+#publish,
+#draft {
+  padding: 13px 22px;
+  white-space: nowrap;
+}
+.switch {
+  display: none;
+}
+#confirm {
+  padding: 30px;
+}
+#confirm h2 {
+  font:
+    600 2rem Display,
+    serif;
+  margin: 0;
+}
+#confirm p {
+  margin: 14px 0 22px;
+}
+@media (max-width: 800px) {
+  .bar .brand {
+    font-size: 0.93rem;
+    gap: 2px;
+  }
+  .bar img {
+    width: 44px;
+  }
+  .bar a,
+  #lock {
+    font-size: 0.83rem;
+  }
+  nav {
+    gap: 10px;
+  }
+  #lock {
+    padding: 6px;
+  }
+  .heading {
+    display: block;
+    padding: 24px 0 12px;
+  }
+  #state {
+    display: block;
+    text-align: left;
+    margin-top: 6px;
+  }
+  .switch {
+    display: flex;
+    gap: 0;
+    padding: 3px;
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    background: #f6f4ef;
+    z-index: 1;
+  }
+  .switch button {
+    flex: 1;
+  }
+  .switch [aria-pressed='true'] {
+    background: var(--ink);
+    color: white;
+    border-radius: 5px;
+  }
+  .columns {
+    display: block;
+    padding-bottom: 170px;
+  }
+  aside,
+  .showing #edit {
+    display: none;
+  }
+  .showing aside {
+    display: block;
+  }
+  .bottom {
+    display: block;
+  }
+  #feedback {
+    max-width: none;
+    margin-bottom: 9px;
+    font-size: 0.86rem;
+  }
+  .bottom > div {
+    gap: 8px;
+  }
+  .bottom button {
+    flex: 1;
+  }
+  .sheet strong {
+    font-size: 1.9rem;
+  }
+}
